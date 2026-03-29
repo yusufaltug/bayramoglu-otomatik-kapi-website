@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17572189726"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'AW-17572189726');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürünlerimiz - Modern Web Sitesi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .sidebar.open {
+            transform: translateX(0);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 2rem;
+            padding: 0;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .modal-header {
+            padding: 2rem 2rem 1rem 2rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .modal-body {
+            padding: 1.5rem 2rem;
+        }
+        
+        .modal-footer {
+            padding: 1rem 2rem 2rem 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: #000;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            justify-content: center;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+        }
+        
+        .product-features {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .product-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-icon {
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .modal-content {
+                margin: 1rem;
+                max-height: 95vh;
+            }
+            
+            .modal-header,
+            .modal-body,
+            .modal-footer {
+                padding: 1rem;
+            }
+        }
+    </style>
+    <script>
+        // Tailwind config (optional fine-tuning)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    boxShadow: {
+                        card: '0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Top Header -->
+    <div class="bg-gray-900 text-white fixed top-0 left-0 w-full z-50 py-2 md:py-3 text-xs md:text-sm">
+        <div class="container mx-auto px-4 flex justify-between items-center text-[10px] sm:text-xs md:text-sm">
+            <!-- Left side - Contact Info -->
+            <div class="flex items-center space-x-3 md:space-x-6">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                    </svg>
+                    <a href="tel:+905446453721" class="hover:underline whitespace-nowrap">+90 544 645 37 21</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                    </svg>
+                    <span class="whitespace-nowrap">info@bayramoglu.com</span>
+                </div>
+            </div>
+            
+            <!-- Right side - Working Hours -->
+            <div class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                </svg>
+                <span>Pazartesi - Cuma: 07:00 - 23:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="bg-white shadow-lg fixed w-full top-10 md:top-10 z-40">
+        <div class="container mx-auto px-4 py-4">
+            <!-- Logo -->
+            <div class="text-center mb-2 md:mb-4">
+                <div class="text-xl md:text-3xl font-bold text-gray-800">
+                    Bayramoğlu Otomatik Kapı
+                </div>
+            </div>
+            
+            <!-- Main Navigation -->
+            <nav class="flex justify-center">
+                <div class="hidden lg:flex space-x-8">
+                    <a href="index.html" class="flex items-center space-x-2 text-gray-600 hover:text-red-600 transition-colors">
+                        <span>Ana Sayfa</span>
+                    </a>
+                    <a href="products.html" class="flex items-center space-x-2 text-gray-800 hover:text-red-600 transition-colors font-medium">
+                        <span>Ürünlerimiz</span>
+                        <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                    </a>
+                    <a href="contact.html" class="flex items-center space-x-2 text-gray-600 hover:text-red-600 transition-colors">
+                        <span>İletişim</span>
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="hamburger" class="lg:hidden p-2 rounded-full hover:bg-gray-100 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar fixed top-0 left-0 h-full w-64 bg-white shadow-xl z-30 pt-40 md:pt-32">
+        <nav class="p-6">
+            <div class="space-y-4">
+                <a href="index.html" class="block py-3 px-4 text-gray-700 hover:bg-gray-100 hover:text-gray-800 rounded-2xl transition-colors">
+                    Ana Sayfa
+                </a>
+                <a href="products.html" class="flex items-center space-x-2 block py-3 px-4 text-gray-800 bg-gray-100 font-semibold rounded-2xl">
+                    <span>Ürünlerimiz</span>
+                    <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                </a>
+                <a href="contact.html" class="block py-3 px-4 text-gray-700 hover:bg-gray-100 hover:text-gray-800 rounded-2xl transition-colors">
+                    İletişim
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-32 md:pt-40">
+        <!-- Hero / Title -->
+        <section class="relative text-gray-800 py-14">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Ürün Kataloğu</h1>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">En popüler ürünlerimizi modern bir katalogda keşfedin. Filtreleyin, sıralayın ve detaylara hızlıca göz atın.</p>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="py-4 bg-gray-100">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div class="flex-1">
+                        <div class="relative">
+                            <input type="text" id="searchInput" placeholder="Ürün ara..." class="w-full pl-12 pr-4 py-3 rounded-2xl border border-gray-300 focus:ring-2 focus:ring-gray-500 focus:border-transparent outline-none">
+                            <svg class="w-5 h-5 text-gray-500 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <select class="px-4 py-3 rounded-2xl border border-gray-300 bg-white focus:ring-2 focus:ring-gray-500 focus:border-transparent outline-none">
+                            <option value="populer">Sırala: Popüler</option>
+                            <option value="yeni">Sırala: Yeni</option>
+                            <option value="artan">Fiyat: Artan</option>
+                            <option value="azalan">Fiyat: Azalan</option>
+                        </select>
+                        <div class="hidden md:flex gap-2">
+                            <button class="px-4 py-2 rounded-full bg-white border border-gray-300 text-gray-700 hover:bg-gray-50">Hepsi</button>
+                            <button class="px-4 py-2 rounded-full bg-white border border-gray-300 text-gray-700 hover:bg-gray-50">Kepenk</button>
+                            <button class="px-4 py-2 rounded-full bg-white border border-gray-300 text-gray-700 hover:bg-gray-50">Kapı</button>
+                            <button class="px-4 py-2 rounded-full bg-white border border-gray-300 text-gray-700 hover:bg-gray-50">Bariyer</button>
+                            <button class="px-4 py-2 rounded-full bg-white border border-gray-300 text-gray-700 hover:bg-gray-50">Perde</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section class="py-12">
+            <div class="container mx-auto px-4">
+                <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
+                    <!-- Product Card -->
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="otomatikkepenkkk.jpg" alt="Otomatik Kepenk" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-red-500 text-white text-xs px-3 py-1 rounded-full">Yeni</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Otomatik Kepenk</h3>
+                            <p class="text-sm text-gray-600 mb-4">Güçlü motor ve uzun ömürlü malzeme ile güvenli kullanım.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="otomatik-kepenk">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="fotosellikapi.jpg" alt="Fotoselli Kapı" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-blue-600 text-white text-xs px-3 py-1 rounded-full">Öne Çıkan</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Fotoselli Kapı</h3>
+                            <p class="text-sm text-gray-600 mb-4">Yoğun giriş-çıkışlar için hızlı ve güvenilir çözüm.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="fotoselli-kapi">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="kayarkapi.jpg" alt="Otomatik Kayar Kapı" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Otomatik Kayar Kapı</h3>
+                            <p class="text-sm text-gray-600 mb-4">Geniş açıklıklar için ideal kayar kapı sistemi.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="otomatik-kayar-kapi">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="endüstriyerkapi.jpg" alt="Endüstriyel Kapı" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Endüstriyel Kapı</h3>
+                            <p class="text-sm text-gray-600 mb-4">Ağır hizmet koşullarına uygun yüksek dayanım.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="endustriyel-kapi">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="kollubariyer.png" alt="Otomatik Kollu Bariyer" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Otomatik Kollu Bariyer</h3>
+                            <p class="text-sm text-gray-600 mb-4">Güvenlik ve kontrol için otomatik bariyer sistemi.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="otomatik-kollu-bariyer">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="otomatik-garaj-kapisi.jpg" alt="Garaj Kapısı" class="w-full h-56 object-cover">
+                            <span class="absolute top-3 left-3 bg-green-600 text-white text-xs px-3 py-1 rounded-full">Stokta</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Garaj Kapısı</h3>
+                            <p class="text-sm text-gray-600 mb-4">Sessiz çalışma ve güvenli kilitleme sistemi.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="garaj-kapisi">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="pvc.jpeg" alt="Hızlı PVC Kapı" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Hızlı PVC Kapı</h3>
+                            <p class="text-sm text-gray-600 mb-4">Hızlı açılma/kapanma özelliği ile PVC kapı.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="hizli-pvc-kapi">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="yüklemerampasi.jpeg" alt="Yükleme Rampası" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Yükleme Rampası</h3>
+                            <p class="text-sm text-gray-600 mb-4">Yük taşıma işlemleri için pratik rampa sistemi.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="yukleme-rampasi">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="PVCŞeritPerde.jpg" alt="PVC Şerit Perde" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">PVC Şerit Perde</h3>
+                            <p class="text-sm text-gray-600 mb-4">Sıcaklık kontrolü ve enerji tasarrufu sağlar.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="pvc-serit-perde">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="kumanda.jpg" alt="Otomatik Kapı Kumandası" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Otomatik Kapı Kumandası</h3>
+                            <p class="text-sm text-gray-600 mb-4">Uzaktan kontrol için kumanda sistemi.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="otomatik-kapi-kumandasi">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="pan.jpg" alt="Otomatik Panjur" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Otomatik Panjur</h3>
+                            <p class="text-sm text-gray-600 mb-4">Güneş kontrolü ve güvenlik için panjur sistemi.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="otomatik-panjur">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="giyotin.jpeg" alt="Katlanır Giyotin Cam Balkon" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Katlanır Giyotin Cam Balkon</h3>
+                            <p class="text-sm text-gray-600 mb-4">Modern balkon çözümü için katlanır cam sistem.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="katlanir-giyotin-cam-balkon">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="sundurmaaaa.webp" alt="Sundurma" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Sundurma</h3>
+                            <p class="text-sm text-gray-600 mb-4">Güneş ve yağmurdan korunma için sundurma sistemi.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="sundurma">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="mantarbariyer.jpeg" alt="Mantar Bariyer" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Mantar Bariyer</h3>
+                            <p class="text-sm text-gray-600 mb-4">Güvenlik ve kontrol için mantar bariyer sistemi.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="mantar-bariyer">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="donerkapi.png" alt="Döner Kapı" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Döner Kapı</h3>
+                            <p class="text-sm text-gray-600 mb-4">Enerji tasarrufu ve konfor için döner kapı sistemi.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="doner-kapi">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-2xl transition-shadow">
+                        <div class="relative">
+                            <img src="yanginkapisiii.jpg" alt="Yangın Kapısı" class="w-full h-56 object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-1">Yangın Kapısı</h3>
+                            <p class="text-sm text-gray-600 mb-4">Güvenlik standartlarına uygun sertifikalı ürün.</p>
+                            <div class="flex justify-center">
+                                <button class="px-6 py-3 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors detail-btn" data-product="yangin-kapisi">Detay</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 Modern Web Sitesi. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalProductName" class="text-2xl font-bold text-gray-800"></h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img id="modalProductImage" src="" alt="" class="product-image">
+                <p id="modalProductDescription" class="text-gray-600 mb-4"></p>
+                
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Özellikler:</h3>
+                <ul id="modalProductFeatures" class="product-features"></ul>
+                
+                <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-2">Garanti ve Hizmetler:</h4>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• 2 yıl kapsamlı garanti</li>
+                        <li>• 7/24 teknik destek</li>
+                        <li>• Ücretsiz montaj</li>
+                        <li>• Periyodik bakım hizmeti</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a id="whatsappButton" href="#" class="whatsapp-btn w-full">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                    </svg>
+                    WhatsApp ile İletişime Geç
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product data
+        const products = {
+            'otomatik-kepenk': {
+                name: 'Otomatik Kepenk',
+                price: '₺7.500',
+                image: 'otomatikkepenkkk.jpg',
+                description: 'Güçlü motor ve uzun ömürlü malzeme ile güvenli kullanım. Modern tasarım ve dayanıklı yapısı ile uzun yıllar sorunsuz hizmet verir.',
+                features: [
+                    'Güçlü ve sessiz motor sistemi',
+                    'Uzun ömürlü galvanizli malzeme',
+                    'Uzaktan kumanda ile kontrol',
+                    'Manuel açma seçeneği',
+                    'Güvenlik sensörleri',
+                    '2 yıl garanti'
+                ]
+            },
+            'fotoselli-kapi': {
+                name: 'Fotoselli Kapı',
+                price: '₺9.750',
+                image: 'fotosellikapi.jpg',
+                description: 'Yoğun giriş-çıkışlar için hızlı ve güvenilir çözüm. Otomatik algılama sistemi ile konforlu geçiş sağlar.',
+                features: [
+                    'Otomatik algılama sistemi',
+                    'Hızlı açılma/kapanma',
+                    'Güvenlik sensörleri',
+                    'Manuel kontrol seçeneği',
+                    'Dayanıklı yapı',
+                    'Enerji tasarruflu motor'
+                ]
+            },
+            'otomatik-kayar-kapi': {
+                name: 'Otomatik Kayar Kapı',
+                price: '₺11.200',
+                image: 'kayarkapi.jpg',
+                description: 'Geniş açıklıklar için ideal kayar kapı sistemi. Modern teknoloji ile donatılmış, güvenli ve konforlu kullanım sağlar.',
+                features: [
+                    'Geniş açıklık kapasitesi',
+                    'Sessiz çalışma motoru',
+                    'Uzaktan kumanda kontrolü',
+                    'Güvenlik sensörleri',
+                    'Manuel açma mekanizması',
+                    'Dayanıklı yapı malzemesi'
+                ]
+            },
+            'endustriyel-kapi': {
+                name: 'Endüstriyel Kapı',
+                price: '₺15.400',
+                image: 'endüstriyerkapi.jpg',
+                description: 'Ağır hizmet koşullarına uygun yüksek dayanım. Endüstriyel ortamlar için özel olarak tasarlanmış güçlü yapı.',
+                features: [
+                    'Ağır hizmet motoru',
+                    'Yüksek dayanım malzemesi',
+                    'Endüstriyel standartlar',
+                    'Güçlü yapı tasarımı',
+                    'Uzaktan kontrol',
+                    'Geniş açıklık seçenekleri'
+                ]
+            },
+            'otomatik-kollu-bariyer': {
+                name: 'Otomatik Kollu Bariyer',
+                price: '₺8.900',
+                image: 'kollubariyer.png',
+                description: 'Güvenlik ve kontrol için otomatik bariyer sistemi. Modern teknoloji ile donatılmış, güvenli ve konforlu kullanım sağlar.',
+                features: [
+                    'Otomatik açılma/kapanma',
+                    'Uzaktan kumanda kontrolü',
+                    'Güvenlik sensörleri',
+                    'Manuel kontrol seçeneği',
+                    'Dayanıklı yapı malzemesi',
+                    'Hızlı çalışma sistemi'
+                ]
+            },
+            'garaj-kapisi': {
+                name: 'Garaj Kapısı',
+                price: '₺12.900',
+                image: 'otomatik-garaj-kapisi.jpg',
+                description: 'Sessiz çalışma ve güvenli kilitleme sistemi. Modern teknoloji ile donatılmış, güvenli ve konforlu kullanım sağlar.',
+                features: [
+                    'Sessiz çalışma motoru',
+                    'Güvenli kilitleme sistemi',
+                    'Uzaktan kumanda kontrolü',
+                    'Güvenlik sensörleri',
+                    'Manuel açma mekanizması',
+                    'Dayanıklı yapı malzemesi'
+                ]
+            },
+            'hizli-pvc-kapi': {
+                name: 'Hızlı PVC Kapı',
+                price: '₺6.500',
+                image: 'pvc.jpeg',
+                description: 'Hızlı açılma/kapanma özelliği ile PVC kapı. Modern teknoloji ile donatılmış, güvenli ve konforlu kullanım sağlar.',
+                features: [
+                    'Hızlı açılma/kapanma',
+                    'PVC malzeme',
+                    'Uzaktan kumanda kontrolü',
+                    'Güvenlik sensörleri',
+                    'Manuel kontrol seçeneği',
+                    'Enerji tasarruflu motor'
+                ]
+            },
+            'yukleme-rampasi': {
+                name: 'Yükleme Rampası',
+                price: '₺4.800',
+                image: 'yüklemerampasi.jpeg',
+                description: 'Yük taşıma işlemleri için pratik rampa sistemi. Modern teknoloji ile donatılmış, güvenli ve konforlu kullanım sağlar.',
+                features: [
+                    'Pratik yükleme sistemi',
+                    'Dayanıklı yapı malzemesi',
+                    'Kolay montaj',
+                    'Güvenli kullanım',
+                    'Uzun ömürlü',
+                    'Bakım gerektirmez'
+                ]
+            },
+            'pvc-serit-perde': {
+                name: 'PVC Şerit Perde',
+                price: '₺3.200',
+                image: 'PVCŞeritPerde.jpg',
+                description: 'Sıcaklık kontrolü ve enerji tasarrufu sağlar. Modern teknoloji ile donatılmış, güvenli ve konforlu kullanım sağlar.',
+                features: [
+                    'Sıcaklık kontrolü',
+                    'Enerji tasarrufu',
+                    'PVC malzeme',
+                    'Kolay montaj',
+                    'Uzun ömürlü',
+                    'Bakım gerektirmez'
+                ]
+            },
+            'otomatik-kapi-kumandasi': {
+                name: 'Otomatik Kapı Kumandası',
+                price: '₺1.800',
+                image: 'kumanda.jpg',
+                description: 'Uzaktan kontrol için kumanda sistemi. Modern teknoloji ile donatılmış, güvenli ve konforlu kullanım sağlar.',
+                features: [
+                    'Uzaktan kontrol',
+                    'Kablosuz bağlantı',
+                    'Güvenli şifreleme',
+                    'Uzun menzil',
+                    'Pil ömrü',
+                    'Kolay kullanım'
+                ]
+            },
+            'otomatik-panjur': {
+                name: 'Otomatik Panjur',
+                price: '₺5.600',
+                image: 'pan.jpg',
+                description: 'Güneş kontrolü ve güvenlik için panjur sistemi. Modern teknoloji ile donatılmış, güvenli ve konforlu kullanım sağlar.',
+                features: [
+                    'Güneş kontrolü',
+                    'Güvenlik sağlar',
+                    'Uzaktan kumanda kontrolü',
+                    'Manuel kontrol seçeneği',
+                    'Dayanıklı yapı malzemesi',
+                    'Enerji tasarruflu motor'
+                ]
+            },
+            'katlanir-giyotin-cam-balkon': {
+                name: 'Katlanır Giyotin Cam Balkon',
+                price: '₺18.500',
+                image: 'giyotin.jpeg',
+                description: 'Modern balkon çözümü için katlanır cam sistem. Modern teknoloji ile donatılmış, güvenli ve konforlu kullanım sağlar.',
+                features: [
+                    'Katlanır cam sistem',
+                    'Modern tasarım',
+                    'Uzaktan kumanda kontrolü',
+                    'Güvenlik sensörleri',
+                    'Manuel kontrol seçeneği',
+                    'Dayanıklı yapı malzemesi'
+                ]
+            },
+            'sundurma': {
+                name: 'Sundurma',
+                price: '₺7.200',
+                image: 'sundurmaaaa.webp',
+                description: 'Güneş ve yağmurdan korunma için sundurma sistemi. Modern teknoloji ile donatılmış, güvenli ve konforlu kullanım sağlar.',
+                features: [
+                    'Güneş koruması',
+                    'Yağmur koruması',
+                    'Dayanıklı yapı malzemesi',
+                    'Kolay montaj',
+                    'Uzun ömürlü',
+                    'Bakım gerektirmez'
+                ]
+            },
+            'mantar-bariyer': {
+                name: 'Mantar Bariyer',
+                price: '₺6.800',
+                image: 'mantarbariyer.jpeg',
+                description: 'Güvenlik ve kontrol için mantar bariyer sistemi. Modern teknoloji ile donatılmış, güvenli ve konforlu kullanım sağlar.',
+                features: [
+                    'Güvenlik sağlar',
+                    'Kontrol sistemi',
+                    'Uzaktan kumanda kontrolü',
+                    'Güvenlik sensörleri',
+                    'Manuel kontrol seçeneği',
+                    'Dayanıklı yapı malzemesi'
+                ]
+            },
+            'doner-kapi': {
+                name: 'Döner Kapı',
+                price: '₺22.000',
+                image: 'donerkapi.png',
+                description: 'Enerji tasarrufu ve konfor için döner kapı sistemi. Modern teknoloji ile donatılmış, güvenli ve konforlu kullanım sağlar.',
+                features: [
+                    'Enerji tasarrufu',
+                    'Konforlu kullanım',
+                    'Uzaktan kumanda kontrolü',
+                    'Güvenlik sensörleri',
+                    'Manuel kontrol seçeneği',
+                    'Dayanıklı yapı malzemesi'
+                ]
+            },
+            'yangin-kapisi': {
+                name: 'Yangın Kapısı',
+                price: '₺6.900',
+                image: 'yanginkapisiii.jpg',
+                description: 'Güvenlik standartlarına uygun sertifikalı ürün. Yangın güvenliği için özel olarak tasarlanmış kapı sistemi.',
+                features: [
+                    'Yangın güvenlik sertifikası',
+                    'Otomatik kapanma sistemi',
+                    'Güvenlik sensörleri',
+                    'Manuel açma seçeneği',
+                    'Dayanıklı yapı malzemesi',
+                    'Güvenlik standartlarına uygun'
+                ]
+            }
+        };
+
+        // Modal elements
+        const modal = document.getElementById('productModal');
+        const modalProductName = document.getElementById('modalProductName');
+        const modalProductImage = document.getElementById('modalProductImage');
+        const modalProductDescription = document.getElementById('modalProductDescription');
+        const modalProductFeatures = document.getElementById('modalProductFeatures');
+        const whatsappButton = document.getElementById('whatsappButton');
+        const closeBtn = document.querySelector('.close');
+
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarLinks = sidebar.querySelectorAll('a');
+
+        hamburger.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+
+        // Close sidebar when clicking on links
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                sidebar.classList.remove('open');
+            });
+        });
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!sidebar.contains(e.target) && !hamburger.contains(e.target)) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // Modal functionality
+        function openModal(productId) {
+            const product = products[productId];
+            if (!product) return;
+
+            // Update modal content
+            modalProductName.textContent = product.name;
+            modalProductImage.src = product.image;
+            modalProductImage.alt = product.name;
+            modalProductDescription.textContent = product.description;
+
+            // Update features list
+            modalProductFeatures.innerHTML = '';
+            product.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span class="feature-icon">✓</span>${feature}`;
+                modalProductFeatures.appendChild(li);
+            });
+
+            // Update WhatsApp button
+            const whatsappMessage = `Merhaba! ${product.name} hakkında bilgi almak istiyorum.`;
+            const whatsappUrl = `https://wa.me/905446453721?text=${encodeURIComponent(whatsappMessage)}`;
+            whatsappButton.href = whatsappUrl;
+
+            // Show modal
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Event listeners for detail buttons
+        document.querySelectorAll('.detail-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const productId = btn.getAttribute('data-product');
+                openModal(productId);
+            });
+        });
+
+        // Close modal events
+        closeBtn.addEventListener('click', closeModal);
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('show')) {
+                closeModal();
+            }
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const productGrid = document.getElementById('productGrid');
+        const productCards = productGrid.querySelectorAll('.bg-white.rounded-2xl');
+
+        // Add data attributes to product cards for search
+        const productData = [
+            { name: 'otomatik kepenk', category: 'kepenk', element: productCards[0] },
+            { name: 'fotoselli kapı', category: 'kapı', element: productCards[1] },
+            { name: 'otomatik kayar kapı', category: 'kapı', element: productCards[2] },
+            { name: 'endüstriyel kapı', category: 'kapı', element: productCards[3] },
+            { name: 'otomatik kollu bariyer', category: 'bariyer', element: productCards[4] },
+            { name: 'garaj kapısı', category: 'kapı', element: productCards[5] },
+            { name: 'hızlı pvc kapı', category: 'kapı', element: productCards[6] },
+            { name: 'yükleme rampası', category: 'rampa', element: productCards[7] },
+            { name: 'pvc şerit perde', category: 'perde', element: productCards[8] },
+            { name: 'otomatik kapı kumandası', category: 'kumanda', element: productCards[9] },
+            { name: 'otomatik panjur', category: 'panjur', element: productCards[10] },
+            { name: 'katlanır giyotin cam balkon', category: 'balkon', element: productCards[11] },
+            { name: 'sundurma', category: 'sundurma', element: productCards[12] },
+            { name: 'mantar bariyer', category: 'bariyer', element: productCards[13] },
+            { name: 'döner kapı', category: 'kapı', element: productCards[14] },
+            { name: 'yangın kapısı', category: 'kapı', element: productCards[15] }
+        ];
+
+        // Add data attributes to elements
+        productData.forEach((product, index) => {
+            if (product.element) {
+                product.element.setAttribute('data-product-name', product.name);
+                product.element.setAttribute('data-category', product.category);
+                product.element.classList.add('product-card');
+            }
+        });
+
+        // Search function
+        function filterProducts() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const allCards = productGrid.querySelectorAll('.product-card');
+            
+            allCards.forEach(card => {
+                const productName = card.getAttribute('data-product-name') || '';
+                const category = card.getAttribute('data-category') || '';
+                
+                if (searchTerm === '' || 
+                    productName.includes(searchTerm) || 
+                    category.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Show message if no results
+            const visibleCards = productGrid.querySelectorAll('.product-card[style*="block"], .product-card:not([style*="none"])');
+            let noResultsMsg = document.getElementById('noResultsMsg');
+            
+            if (visibleCards.length === 0 && searchTerm !== '') {
+                if (!noResultsMsg) {
+                    noResultsMsg = document.createElement('div');
+                    noResultsMsg.id = 'noResultsMsg';
+                    noResultsMsg.className = 'col-span-full text-center py-12';
+                    noResultsMsg.innerHTML = `
+                        <div class="text-gray-500 text-lg mb-4">
+                            <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.47-.881-6.08-2.33"/>
+                            </svg>
+                            <p class="text-xl font-semibold text-gray-600 mb-2">Ürün bulunamadı</p>
+                            <p class="text-gray-500">"${searchTerm}" için arama sonucu bulunamadı.</p>
+                            <p class="text-sm text-gray-400 mt-2">Farklı anahtar kelimeler deneyin.</p>
+                        </div>
+                    `;
+                    productGrid.appendChild(noResultsMsg);
+                }
+            } else if (noResultsMsg) {
+                noResultsMsg.remove();
+            }
+        }
+
+        // Add event listener for search
+        searchInput.addEventListener('input', filterProducts);
+        searchInput.addEventListener('keyup', filterProducts);
+
+        // Filter buttons functionality
+        const filterButtons = document.querySelectorAll('.hidden.md\\:flex button');
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-red-600', 'text-white');
+                    btn.classList.add('bg-white', 'text-gray-700');
+                });
+                
+                // Add active class to clicked button
+                this.classList.remove('bg-white', 'text-gray-700');
+                this.classList.add('bg-red-600', 'text-white');
+                
+                const filterCategory = this.textContent.toLowerCase();
+                const allCards = productGrid.querySelectorAll('.product-card');
+                
+                allCards.forEach(card => {
+                    const category = card.getAttribute('data-category') || '';
+                    
+                    if (filterCategory === 'hepsi' || category.includes(filterCategory)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Clear search input when filtering
+                searchInput.value = '';
+            });
+        });
+    </script>
+</body>
+</html>
+
+
